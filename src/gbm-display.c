@@ -559,7 +559,7 @@ eGbmChooseConfigHook(EGLDisplay dpy,
 
         if (!ret || !*numConfig) goto done;
 
-        newConfigs = malloc(sizeof(EGLConfig) * *numConfig);
+        newConfigs = malloc(sizeof(EGLConfig) * nNewConfigs);
 
         if (!newConfigs) {
             err = EGL_BAD_ALLOC;
