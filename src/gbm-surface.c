@@ -378,6 +378,7 @@ eGbmSurfaceReleaseBuffer(struct gbm_surface* s, struct gbm_bo *bo)
                  * buffer object associated with it as well.
                  */
                 gbm_bo_destroy(surf->images[i].bo);
+                surf->images[i].bo = NULL;
             }
 
             break;
