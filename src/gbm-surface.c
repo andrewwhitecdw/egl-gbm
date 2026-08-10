@@ -440,12 +440,6 @@ eGbmCreatePlatformWindowSurfaceHook(EGLDisplay dpy,
     EGLint surfType;
     EGLint err = EGL_BAD_ALLOC;
     EGLBoolean res;
-    const EGLint surfAttrs[] = {
-        /* XXX Merge in relevant <attribs> here as well */
-        EGL_WIDTH, s->v0.width,
-        EGL_HEIGHT, s->v0.height,
-        EGL_NONE
-    };
     static const EGLint streamAttrs[] = {
         EGL_STREAM_FIFO_LENGTH_KHR, WINDOW_STREAM_FIFO_LENGTH,
         EGL_NONE
@@ -469,6 +463,13 @@ eGbmCreatePlatformWindowSurfaceHook(EGLDisplay dpy,
         err = EGL_BAD_NATIVE_WINDOW;
         goto fail;
     }
+
+    const EGLint surfAttrs[] = {
+        /* XXX Merge in relevant <attribs> here as well */
+        EGL_WIDTH, s->v0.width,
+        EGL_HEIGHT, s->v0.height,
+        EGL_NONE
+    };
 
     if (s->gbm != display->gbm) {
         err = EGL_BAD_NATIVE_WINDOW;
