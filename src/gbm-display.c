@@ -502,7 +502,7 @@ eGbmChooseConfigHook(EGLDisplay dpy,
     }
 
     for (nAttribs = 0, nNewAttribs = 0;
-         attribs[nAttribs] != EGL_NONE;
+         attribs && attribs[nAttribs] != EGL_NONE;
          nAttribs += 2) {
         /*
          * Convert all instances of EGL_WINDOW_BIT in an EGL_SURFACE_TYPE
