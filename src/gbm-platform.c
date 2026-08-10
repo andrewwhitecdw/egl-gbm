@@ -100,12 +100,14 @@ CreatePbufferSurfaceHook(EGLDisplay dpy,
                          const EGLint *attribs)
 {
     GbmDisplay* display = (GbmDisplay*)eGbmRefHandle(dpy);
-    GbmPlatformData* data = display->data;
+    GbmPlatformData* data;
 
     if (!display) {
         /*  No platform data. Can't set error EGL_NO_DISPLAY */
         return EGL_NO_SURFACE;
     }
+
+    data = display->data;
 
     return data->egl.CreatePbufferSurface(display->devDpy, config, attribs);
 }
