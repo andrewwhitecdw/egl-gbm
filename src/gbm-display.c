@@ -414,7 +414,7 @@ static uint32_t ConfigToDrmFourCC(GbmDisplay* display, EGLConfig config)
     }
 
     /* Handles configs with up to 255 bits per component */
-    assert(a < 256 && g < 256 && b < 256 && a < 256);
+    assert(r < 256 && g < 256 && b < 256 && a < 256);
 #define PACK_CONFIG(r_, g_, b_, a_) \
     (((r_) << 24ULL) | ((g_) << 16ULL) | ((b_) << 8ULL) | (a_))
 
